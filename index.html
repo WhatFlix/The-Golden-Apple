@@ -56,13 +56,13 @@
 </head>
 <body>
 <canvas id="game" aria-label="The Golden Apple, a game for one or two players. Catch apples with clay hands."></canvas>
-<!-- Optional, and only until the consultation closes (22 December 2026). Nothing records who opens it or what they choose:
+<!-- Optional, and part of the piece. Nothing records who opens it or what they choose:
      no counting, no storage, and the link sends no referrer. -->
 <div id="say" role="dialog" aria-modal="true" aria-labelledby="say-title" hidden>
  <div class="card">
   <div class="txt">
   <h2 id="say-title">Who owns the land you stand on?</h2>
-  <p>Until 22 December 2026 the government is asking the public whether land ownership records in England and Wales should be free and open. Anyone can answer: agree or disagree. Your views are your own.</p>
+  <p>The government asked the public whether land ownership records in England and Wales should be free and open. The question stays with this piece: agree or disagree. Your views are your own.</p>
   <div class="row">
    <a id="say-go" href="https://consult.communities.gov.uk/hm-land-registry/future-of-access-to-hmlr-information/" target="_blank" rel="noopener noreferrer">Have your say (optional)</a>
    <button id="say-no" type="button">No thanks</button>
@@ -622,12 +622,11 @@ function step(dt,now){
  }
 }
 
-/* ---------- Have your say: optional, after the last scene, until the consultation closes ---------- */
-// The consultation closes on 22 December 2026. From the start of 23 December (UK time, which is UTC in winter) the panel
-// never shows. Nothing is recorded about who opens it or which button they press.
-const SAY_UNTIL=Date.UTC(2026,11,23),SAY_IDLE=60;
+/* ---------- Have your say: optional, after the last scene, as part of the piece ---------- */
+// The consultation is kept as part of the piece. Nothing is recorded about who opens it or which button they press.
+const SAY_IDLE=60;
 const sayEl=document.getElementById("say"),sayGo=document.getElementById("say-go"),sayNo=document.getElementById("say-no");
-function sayLive(now=Date.now()){return now<SAY_UNTIL;}
+function sayLive(){return true;}
 function sayOpen(){return !sayEl.hidden;}
 function openSay(){sayEl.hidden=false;S.sayT=0;sayGo.focus();}
 // Either button ends the panel, and the game goes back to its start screen (the link opens in its own tab).
